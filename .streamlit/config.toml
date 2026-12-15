@@ -1,0 +1,12 @@
+# 불 꺼진 영화관 느낌의 테마
+[theme]
+base = "dark"
+primaryColor = "#D7263D"
+backgroundColor = "#0E0E13"
+secondaryBackgroundColor = "#1A1A22"
+textColor = "#F2EFE9"
+borderColor = "#33333F"
+baseRadius = "0.6rem"
+
+[browser]
+gatherUsageStats = false

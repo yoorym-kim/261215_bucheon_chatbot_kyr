@@ -3,7 +3,8 @@ from dotenv import load_dotenv
 
 from ai import AllModelsBusy, make_clients
 from export import show_export
-from movie import AUTO, GENRES, MAX_DIARY, SAFE_GENRE, analyze_diary, make_movie
+from movie import AUTO, GENRES, MAX_DIARY, SAFE_GENRE, analyze_diary, make_extras, make_movie
+from view import show_brand, show_extras, show_help, show_movie
 
 # 1. .env 가져오기 (이 폴더에 없으면 상위 폴더까지 찾음)
 load_dotenv()
@@ -34,10 +35,19 @@ def open_movie(clients, diary, choice):
     today["genre"], today["choice"] = genre, choice
 
 
-def try_open_movie(clients, diary, choice):
-    with st.spinner("오늘의 영화를 제작하는 중..."):
+def add_extras(clients, today):
+    """부가 콘텐츠는 버튼을 눌렀을 때만 만들어 토큰을 아낀다."""
+    now = today["movies"][today["genre"]]
+    extras, info = make_extras(clients, today["diary"], now["movie"])
+    now["extras"] = extras
+    today["tokens"] += info["tokens"]
+
+
+def run(message, work, *args):
+    """AI 작업을 실행하고, 모든 모델이 막혔으면 안내를 보여준다."""
+    with st.spinner(message):
         try:
-            open_movie(clients, diary, choice)
+            work(*args)
             return True
         except AllModelsBusy as e:
             print(e)
@@ -46,58 +56,9 @@ def try_open_movie(clients, diary, choice):
             return False
 
 
-# 3. 완성된 영화 보여주기
-def show_movie(movie, choice, analysis):
-    with st.container(border=True):
-        if choice not in (AUTO, movie["genre"]):
-            st.caption(f"오늘의 이야기는 {choice} 대신 차분한 {movie['genre']}로 담았어요")
-        else:
-            st.caption("AI가 선정한 오늘의 장르" if choice == AUTO else "내가 고른 오늘의 장르")
-        # 장르 이름은 정해진 목록에서만 나오므로 HTML로 꾸며도 안전함
-        st.markdown(
-            f"""<span style="padding:0.25rem 0.8rem; border-radius:0.4rem; background:#E50914;
-            color:white; font-size:1.1rem; font-weight:700;">{GENRES[movie['genre']]['emoji']} {movie['genre']}</span>""",
-            unsafe_allow_html=True,
-        )
-        st.header(f"《{movie['title']}》")
-        st.markdown(f"*{movie['poster_copy']}*")
-        st.markdown(movie["logline"])
-        if choice == AUTO and analysis["level"] == "normal":
-            st.caption(f"선정 이유: {analysis['reason']}")
-
-        st.subheader("🎞️ SYNOPSIS")
-        st.markdown(movie["synopsis"])
-
-        st.subheader("🎭 CAST")
-        st.markdown("\n".join(f"- **{c['role']}**: {c['name']}" for c in movie["cast"]))
-
-        st.subheader("💬 오늘의 명대사")
-        st.markdown(f"> \"{movie['quote']}\"")
-
-        if "critic_review" in movie:  # 무거운 하루에는 평가를 붙이지 않음
-            st.subheader("📰 평론가 한줄평")
-            st.markdown(movie["critic_review"])
-
-        st.subheader("🎬 감독의 한마디")
-        st.markdown(movie["director_comment"])
-
-
-# 4. 힘든 마음이 담긴 일기에는 영화 대신 도움받을 곳을 안내
-def show_help():
-    with st.container(border=True):
-        st.subheader("오늘은 영화보다 당신이 먼저예요")
-        st.markdown(
-            "많이 힘든 하루였던 것 같아요. 혼자 견디지 않아도 괜찮아요.\n\n"
-            "- **자살예방 상담전화 109** (24시간, 무료)\n"
-            "- 지금 위험한 상황이라면 **119** 또는 **112**\n\n"
-            "가까운 사람에게 지금 마음을 한마디만 전해보는 것도 좋아요."
-        )
-
-
-# 5. 화면 구성
+# 3. 입력 화면
 st.set_page_config(page_title="MY DAY, MY MOVIE", page_icon="🎬")
-st.title("🎬 MY DAY, MY MOVIE")
-st.caption("오늘도 영화 같은 하루")
+show_brand()
 
 clients = make_clients()
 if not clients:
@@ -107,28 +68,41 @@ if not clients:
 diary = st.text_area(
     "오늘은 어떤 하루였나요?",
     placeholder="별일 없었던 하루도, 다사다난했던 하루도 좋아요. 당신의 이야기를 들려주세요.",
-    height=200,
+    height=180,
     max_chars=MAX_DIARY,
 )
 choice = st.selectbox("장르", [AUTO, *GENRES])
 
-if st.button("영화 만들기", type="primary"):
+if st.button("🎬 영화 만들기", type="primary", use_container_width=True):
     if not diary.strip():
         st.warning("오늘 있었던 일을 먼저 적어주세요.")
     else:
-        try_open_movie(clients, diary.strip(), choice)
+        run("오늘의 영화를 제작하는 중...", open_movie, clients, diary.strip(), choice)
 
+# 4. 결과 화면
 today = st.session_state.get("today")
 if today and today["analysis"]["level"] == "crisis":
     show_help()
 elif today and "genre" in today:
     now = today["movies"][today["genre"]]
+    normal = today["analysis"]["level"] == "normal"
     show_movie(now["movie"], today["choice"], today["analysis"])
-    show_export(now["movie"])
+
+    # 5. 부가 콘텐츠 (무거운 하루에는 만들지 않음)
+    if "extras" in now:
+        show_extras(now["extras"])
+    elif normal:
+        st.write("")
+        if st.button("🍿 쿠키 영상까지 보기 (평점 · 관객 리뷰 · 엔딩 크레딧)", use_container_width=True):
+            if run("관객 반응을 모으는 중...", add_extras, clients, today):
+                st.rerun()
+
+    st.divider()
+    show_export(now["movie"], now.get("extras"))
 
     # 6. 같은 하루를 다른 장르로 다시 보기
-    if today["analysis"]["level"] == "normal":
-        st.subheader("🍿 같은 하루, 다른 장르로 다시 보기")
+    if normal:
+        st.subheader("🎟️ 같은 하루, 다른 장르로 다시 보기")
         st.caption("✓ 표시는 이미 만든 영화예요. 바로 다시 볼 수 있어요.")
         cols = st.columns(5)
         for i, (name, g) in enumerate(GENRES.items()):
@@ -139,7 +113,7 @@ elif today and "genre" in today:
                 disabled=name == today["genre"],
                 use_container_width=True,
             )
-            if clicked and try_open_movie(clients, today["diary"], name):
+            if clicked and run("다른 장르로 다시 찍는 중...", open_movie, clients, today["diary"], name):
                 st.rerun()
 
     st.caption(f"제작 모델: {now['info']['model']} · 이 하루에 사용한 토큰: {today['tokens']:,}")
