@@ -74,7 +74,7 @@ def section(label, body, css_class="body"):
 
 def show_brand():
     html(CSS + '<div class="brand"><div class="brand-name">MY DAY, MY MOVIE</div>'
-               '<div class="brand-copy">인생은 때론 영화보다 더 영화 같다</div>'
+               '<div class="brand-copy">때로는 인생이 영화보다 더 영화 같다</div>'
                '<div class="brand-story">이런 말, 들어보셨나요?<br>'
                '배꼽 빠지게 웃긴 일도, 이불을 걷어차고 싶은 일도, 별일 없이 지나간 일도<br>'
                '모두 당신이 주인공인 영화의 한 장면이에요. 오늘은 어떤 장면을 찍으셨나요?</div></div>')

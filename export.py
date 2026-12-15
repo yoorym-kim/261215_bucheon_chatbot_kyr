@@ -8,7 +8,7 @@ def movie_to_markdown(movie, extras=None):
     """AI를 다시 부르지 않고 이미 만든 영화 정보만 사용한다. 일기 원문은 넣지 않는다."""
     cast = "\n".join(f"- **{c['role']}**: {c['name']}" for c in movie["cast"])
     parts = [
-        "# 🎬 인생은 때론 영화보다 더 영화 같다",
+        "# 🎬 때로는 인생이 영화보다 더 영화 같다",
         f"## 《{movie['title']}》",
         f"**장르:** {GENRES[movie['genre']]['emoji']} {movie['genre']}",
         f"> {movie['poster_copy']}",
