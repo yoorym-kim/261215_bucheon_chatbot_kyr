@@ -11,7 +11,15 @@
 **MY DAY, MY MOVIE**는 오늘 있었던 일을 들려주면 AI 감독이 한 편의 영화로 만들어 주는 챗봇입니다.
 억지로 감동을 짜내지 않고, 그날의 분위기를 그대로 살려 예고편처럼 들려드려요.
 
-`Python` · `Streamlit` · `Groq API` · `Gemini API`
+### ☘️ Tech Stack
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)
+![Groq API](https://img.shields.io/badge/Groq_API-F55036?style=flat&logoColor=white)
+![Gemini API](https://img.shields.io/badge/Gemini_API-8E75B2?style=flat&logo=googlegemini&logoColor=white)<br/>
+![Qwen](https://img.shields.io/badge/Qwen-615CED?style=flat&logo=qwen&logoColor=white)
+![gpt-oss](https://img.shields.io/badge/gpt--oss-10A37F?style=flat&logoColor=white)
+![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat&logo=claude&logoColor=white)
 
 ## 기능
 
