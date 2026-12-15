@@ -1,6 +1,4 @@
-# 261215_bucheon_chatbot_kyr
-
-## 🎬 MY DAY, MY MOVIE
+# 🎬 MY DAY, MY MOVIE
 
 > **"인생은 때론 영화보다 더 영화 같다"** 는 말, 들어보셨나요?
 
