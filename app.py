@@ -2,6 +2,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 from ai import AllModelsBusy, make_clients
+from export import show_export
 from movie import AUTO, GENRES, MAX_DIARY, SAFE_GENRE, analyze_diary, make_movie
 
 # 1. .env 가져오기 (이 폴더에 없으면 상위 폴더까지 찾음)
@@ -123,6 +124,7 @@ if today and today["analysis"]["level"] == "crisis":
 elif today and "genre" in today:
     now = today["movies"][today["genre"]]
     show_movie(now["movie"], today["choice"], today["analysis"])
+    show_export(now["movie"])
 
     # 6. 같은 하루를 다른 장르로 다시 보기
     if today["analysis"]["level"] == "normal":
