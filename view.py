@@ -7,7 +7,7 @@ from movie import AUTO, GENRES
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Nanum+Myeongjo:wght@400;700&display=swap');
 
 .block-container { max-width: 760px; padding-top: 3.5rem; }
 
@@ -25,13 +25,27 @@ CSS = """
 .poster-copy { font-size: 1.1rem; font-weight: 600; word-break: keep-all; }
 .poster-logline { color: #D8D3C8; margin-top: 0.9rem; word-break: keep-all; }
 
-.label { color: #E9B44C; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; margin: 1.5rem 0 0.4rem; }
+.label { color: #E9B44C; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; margin: 2.2rem 0 0.6rem; }
 .body { line-height: 1.8; word-break: keep-all; }
 .quote { font-size: 1.25rem; font-weight: 700; line-height: 1.6; word-break: keep-all; }
 .row { display: flex; gap: 1rem; padding: 0.3rem 0; line-height: 1.6; }
 .row-role { flex: 0 0 6rem; color: #B9B4AA; }
-.credits { text-align: center; line-height: 2; }
-.credits span { color: #B9B4AA; margin-right: 0.8rem; }
+
+/* 부가 콘텐츠: 본편과 구분되도록 패널에 담고 제목 색을 다르게 */
+.extras { margin-top: 2.8rem; padding: 1.8rem 1.6rem 1.6rem; border-radius: 0.8rem;
+    background: #171B24; border: 1px solid #34506B; }
+.extras-title { text-align: center; color: #8FD3E8; font-size: 1.15rem; font-weight: 800; }
+.extras .label { color: #8FD3E8; }
+
+/* 엔딩 크레딧: 검은 화면에 명조체, 직함은 오른쪽 정렬 / 이름은 왼쪽 정렬 */
+.credits { background: #000; border-radius: 0.5rem; padding: 2.4rem 1rem; margin-top: 2.4rem;
+    font-family: 'Nanum Myeongjo', serif; color: #F2EFE9; }
+.credits-head { text-align: center; font-size: 0.85rem; letter-spacing: 0.35em; color: #B9B4AA; margin-bottom: 1.6rem; }
+.credits-row { display: flex; gap: 1.6rem; line-height: 2.1; }
+.credits-row div { flex: 1; word-break: keep-all; }
+.credits-role { text-align: right; color: #B9B4AA; }
+.credits-name { font-weight: 700; }
+.credits-end { text-align: center; font-size: 1.3rem; letter-spacing: 0.3em; margin-top: 2rem; }
 .stars { color: #E9B44C; letter-spacing: 0.1em; }
 .score { font-size: 1.7rem; font-weight: 800; }
 </style>
@@ -49,9 +63,13 @@ def html(text):
     st.markdown(text, unsafe_allow_html=True)
 
 
-def section(label, body, css_class="body"):
+def section_html(label, body, css_class="body"):
     """AI가 쓴 글은 escape로 감싸 HTML로 실행되지 않게 한다."""
-    html(f'<div class="label">{label}</div><div class="{css_class}">{escape(body)}</div>')
+    return f'<div class="label">{label}</div><div class="{css_class}">{escape(body)}</div>'
+
+
+def section(label, body, css_class="body"):
+    html(section_html(label, body, css_class))
 
 
 def show_brand():
@@ -72,7 +90,7 @@ def show_movie(movie, choice, analysis):
         f'<div class="poster" style="background: linear-gradient(170deg, {COLORS[genre]}, #14141A 92%);">'
         f'<div class="poster-note">{note}</div>'
         f'<div class="poster-genre">{GENRES[genre]["emoji"]} {genre}</div>'
-        f'<div class="poster-title">{escape(movie["title"])}</div>'
+        f'<div class="poster-title">《{escape(movie["title"])}》</div>'
         f'<div class="poster-copy">{escape(movie["poster_copy"])}</div>'
         f'<div class="poster-logline">{escape(movie["logline"])}</div></div>'
     )
@@ -97,22 +115,26 @@ def stars(score):
 
 
 def show_extras(extras):
-    html(
-        '<div class="label">⭐ 오늘의 평점</div>'
-        f'<div><span class="score">{extras["rating"]:.1f}</span> / 5.0 '
-        f'<span class="stars">{stars(extras["rating"])}</span></div>'
-        f'<div class="body">{escape(extras["rating_comment"])}</div>'
-    )
     reviews = "".join(
         f'<div class="body"><span class="stars">{stars(r["stars"])}</span> {escape(r["text"])}</div>'
         for r in extras["reviews"]
     )
-    html(f'<div class="label">👥 관객 리뷰</div>{reviews}')
-    section("🍿 쿠키 영상", extras["cookie"])
     credits = "".join(
-        f'<div><span>{escape(c["role"])}</span>{escape(c["name"])}</div>' for c in extras["credits"]
+        f'<div class="credits-row"><div class="credits-role">{escape(c["role"])}</div>'
+        f'<div class="credits-name">{escape(c["name"])}</div></div>'
+        for c in extras["credits"]
     )
-    html(f'<div class="label">🎬 ENDING CREDITS</div><div class="credits">{credits}<br>THE END</div>')
+    html(
+        '<div class="extras"><div class="extras-title">🍿 영화가 끝난 뒤</div>'
+        '<div class="label">⭐ 오늘의 평점</div>'
+        f'<div><span class="score">{extras["rating"]:.1f}</span> / 5.0 '
+        f'<span class="stars">{stars(extras["rating"])}</span></div>'
+        f'<div class="body">{escape(extras["rating_comment"])}</div>'
+        f'<div class="label">👥 관객 리뷰</div>{reviews}'
+        + section_html("🎞️ 쿠키 영상", extras["cookie"])
+        + f'<div class="credits"><div class="credits-head">ENDING CREDITS</div>{credits}'
+        '<div class="credits-end">THE END</div></div></div>'
+    )
 
 
 def show_help():
