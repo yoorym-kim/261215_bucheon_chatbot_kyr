@@ -13,7 +13,8 @@ CSS = """
 
 .brand { text-align: center; margin-bottom: 1.5rem; }
 .brand-name { font-family: 'Black Han Sans', sans-serif; font-size: 2.6rem; letter-spacing: 0.04em; line-height: 1.2; }
-.brand-copy { color: #B9B4AA; margin-top: 0.3rem; }
+.brand-copy { color: #E9B44C; font-size: 1.15rem; font-weight: 700; margin-top: 0.5rem; word-break: keep-all; }
+.brand-story { color: #B9B4AA; font-size: 0.95rem; line-height: 1.8; margin-top: 0.8rem; word-break: keep-all; }
 
 .poster { text-align: center; padding: 2.4rem 1.6rem 2rem; border-radius: 0.8rem; border: 1px solid #33333F; margin-bottom: 1.2rem; }
 .poster-note { color: #D8D3C8; font-size: 0.85rem; margin-bottom: 0.7rem; }
@@ -55,7 +56,10 @@ def section(label, body, css_class="body"):
 
 def show_brand():
     html(CSS + '<div class="brand"><div class="brand-name">MY DAY, MY MOVIE</div>'
-               '<div class="brand-copy">오늘도 영화 같은 하루</div></div>')
+               '<div class="brand-copy">인생은 때론 영화보다 더 영화 같다</div>'
+               '<div class="brand-story">이런 말, 들어보셨나요?<br>'
+               '배꼽 빠지게 웃긴 일도, 이불을 걷어차고 싶은 일도, 별일 없이 지나간 일도<br>'
+               '모두 당신이 주인공인 영화의 한 장면이에요. 오늘은 어떤 장면을 찍으셨나요?</div></div>')
 
 
 def show_movie(movie, choice, analysis):

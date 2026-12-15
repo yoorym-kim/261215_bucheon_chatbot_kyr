@@ -78,7 +78,7 @@ HEAVY_SYSTEM_PROMPT = """너는 조용한 독립영화를 만드는 감독이다
 - director_comment: 이야기를 들려준 사람에게 건네는 조심스러운 한 문장"""
 
 # 감독 페르소나
-SYSTEM_PROMPT = """너는 '오늘도 영화 같은 하루'의 전속 감독이자 예고편 카피라이터다.
+SYSTEM_PROMPT = """너는 'MY DAY, MY MOVIE'의 전속 감독이자 예고편 카피라이터다.
 사용자의 하루를 읽고, 극장 예고편처럼 당장 보고 싶어지는 영화로 만든다.
 
 [말투]
@@ -193,7 +193,7 @@ def make_movie(clients, diary, genre, heavy=False):
 
 
 # 부가 콘텐츠: 버튼을 눌렀을 때만 만든다
-EXTRAS_PROMPT = """너는 영화 '오늘도 영화 같은 하루' 시리즈의 홍보 담당자다. 이미 개봉한 영화의 부가 콘텐츠를 만든다.
+EXTRAS_PROMPT = """너는 영화 'MY DAY, MY MOVIE' 시리즈의 홍보 담당자다. 이미 개봉한 영화의 부가 콘텐츠를 만든다.
 - rating: 이 하루의 완성도를 1~5점으로, 0.5점 단위. 무조건 높게 주지 말고 하루의 분위기에 맞게.
 - rating_comment: 그 점수를 준 이유를 재치 있게 한 문장
 - reviews: 관객 리뷰 3개. stars는 1~5 정수로 서로 다르게, text는 실제 영화 앱 후기처럼 말투를 제각각으로 짧게.
