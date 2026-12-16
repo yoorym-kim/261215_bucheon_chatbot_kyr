@@ -1,6 +1,8 @@
 # 🎬 MY DAY, MY MOVIE !
 
 > **"때로는 인생이 영화보다 더 영화 같다"** 는 말, 들어보셨나요?
+>
+> 오늘의 일기를 적으면 AI 감독이 어울리는 장르를 골라 포스터 문구, 시놉시스, 명대사를 갖춘 한 편의 영화로 만들어 주는 챗봇입니다.
 
 버스를 놓친 일도, 이불을 걷어찬 일도, 별일 없이 지나간 하루도 모두 **내가 주인공인 영화**의 한 장면입니다.
 망한 하루는 블랙코미디로, 어이없는 하루는 시트콤으로 개봉하면 되니까요. 🍿
@@ -8,31 +10,28 @@
 **MY DAY, MY MOVIE**는 Streamlit과 Groq·Gemini API로 만든 일상 영화 제작 챗봇입니다.
 오늘 있었던 일을 적으면 AI가 어울리는 장르를 골라 포스터 문구부터 시놉시스, 명대사, 관객 리뷰, 쿠키 영상까지 만들어 줍니다.
 
+<!-- 서비스 카드용 대표 화면
+![영화 결과 화면](images/2_movie.png)
+-->
+
 ### ☘️ Tech Stack
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white)
-![Groq API](https://img.shields.io/badge/Groq_API-F55036?style=flat&logoColor=white)
-![Gemini API](https://img.shields.io/badge/Gemini_API-8E75B2?style=flat&logo=googlegemini&logoColor=white)<br/>
-![Qwen](https://img.shields.io/badge/Qwen-615CED?style=flat&logo=qwen&logoColor=white)
-![gpt-oss](https://img.shields.io/badge/gpt--oss-10A37F?style=flat&logoColor=white)
-![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat&logo=claude&logoColor=white)
+<p><img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python"> <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white" alt="Streamlit"> <img src="https://img.shields.io/badge/Groq_API-F55036?style=flat&logoColor=white" alt="Groq API"> <img src="https://img.shields.io/badge/Gemini_API-8E75B2?style=flat&logo=googlegemini&logoColor=white" alt="Gemini API"><br/><img src="https://img.shields.io/badge/Qwen-615CED?style=flat&logo=qwen&logoColor=white" alt="Qwen"> <img src="https://img.shields.io/badge/gpt--oss-10A37F?style=flat&logoColor=white" alt="gpt-oss"> <img src="https://img.shields.io/badge/Claude_Code-D97757?style=flat&logo=claude&logoColor=white" alt="Claude Code"></p>
 
 ## 기능
 
-1. **하루를 영화로 제작**:
-   일기 한 편을 제목, 포스터 문구, 시놉시스, 등장인물, 명대사, 평론가 한줄평, 감독의 한마디를 갖춘 영화로 만듭니다.
-2. **장르 추천과 장르별 말투**:
-   AI가 하루에 어울리는 장르를 이유와 함께 추천하고, 직접 고를 수도 있습니다. 코미디는 능청스럽게, 스릴러는 느와르풍으로, 장르마다 예고편 말투가 달라집니다.
+1. **하루를 영화로 제작**: 일기 한 편을 포스터 문구, 시놉시스, 명대사, 한줄평을 갖춘 영화로 만듭니다.<br/>
+   제목과 등장인물, 감독의 한마디까지 함께 나옵니다.
+2. **장르 추천과 장르별 말투**: AI가 어울리는 장르를 이유와 함께 추천하고, 장르마다 말투가 달라집니다.<br/>
+   직접 고를 수도 있습니다. 코미디는 능청스럽게, 스릴러는 느와르풍으로 예고편을 들려줍니다.<br/>
    (로맨스, 코미디, 시트콤, 청춘·성장, 드라마, 스릴러, 블랙코미디, 판타지, 공포, 다큐멘터리)
-3. **다른 장르로 다시 보기**:
-   같은 하루를 버튼 한 번으로 다른 장르의 영화로 다시 만듭니다. 이미 만든 장르는 저장된 영화를 바로 보여줍니다.
-4. **무거운 하루 배려**:
-   상실이나 질병이 담긴 날은 어떤 장르를 골라도 농담 없는 차분한 드라마로 만듭니다. 위험 신호가 보이면 영화 대신 상담전화 109를 안내합니다.
-5. **영화가 끝난 뒤의 부가 콘텐츠**:
-   버튼을 누르면 오늘의 평점, 관객 리뷰, 쿠키 영상, 엔딩 크레딧이 이어집니다.
-6. **블로그용 마크다운 복사**:
-   완성된 영화를 버튼 한 번으로 복사해 블로그에 붙여넣을 수 있습니다. 일기 원문은 포함하지 않습니다.
+3. **다른 장르로 다시 보기**: 같은 하루를 버튼 한 번으로 다른 장르의 영화로 다시 만듭니다.<br/>
+   이미 만든 장르는 저장된 영화를 바로 보여줍니다.
+4. **무거운 하루 배려**: 상실이나 질병이 담긴 날은 농담 없는 차분한 드라마로 만듭니다.<br/>
+   어떤 장르를 골라도 같으며, 위험 신호가 보이면 영화 대신 상담전화 109를 안내합니다.
+5. **영화가 끝난 뒤의 부가 콘텐츠**: 버튼을 누르면 평점, 관객 리뷰, 쿠키 영상, 엔딩 크레딧이 이어집니다.
+6. **블로그용 마크다운 복사**: 완성된 영화를 버튼 한 번으로 복사해 블로그에 붙여넣을 수 있습니다.<br/>
+   일기 원문은 포함하지 않습니다.
 
 ## 파일 구성
 
